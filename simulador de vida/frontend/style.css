@@ -1,0 +1,226 @@
+/* --- Reset e Fontes --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f172a; /* Azul muito escuro (quase preto) */
+    color: #e2e8f0; /* Texto claro suave */
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #1e293b; /* Fundo interno do dashboard */
+    width: 100%;
+    max-width: 600px;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: #4ade80; /* Título verde limão */
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+/* --- Painel de Status --- */
+.status-board {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Duas colunas */
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background-color: #334155;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-card.full-width {
+    grid-column: span 2; /* Ocupa as duas colunas */
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.stat-value-inline {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.money {
+    color: #4ade80; /* Verde para dinheiro */
+}
+
+/* Barra de Progresso Felicidade */
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: #1e293b;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #4ade80);
+    width: 0%; /* JS atualiza isso */
+    transition: width 0.3s ease;
+}
+
+/* --- Caixa de Mensagens --- */
+.event-box {
+    background-color: #3b82f6; /* Azul para mensagens padrão */
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-style: italic;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* --- Botões e Painel de Ações --- */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+button {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    font-weight: 600;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(110%);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Botão Principal */
+.btn-avancar {
+    background-color: #8b5cf6; /* Roxo */
+    color: white;
+    padding: 18px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    width: 100%;
+}
+
+/* Painel de Cards */
+.actions-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.card h3 {
+    font-size: 1rem;
+    color: #94a3b8;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 8px;
+}
+
+.btn-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Três colunas */
+    gap: 10px;
+}
+
+.btn-action {
+    background-color: #334155;
+    color: #f1f5f9;
+    padding: 12px 8px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.btn-buy {
+    background-color: #2563eb; /* Azul Compra */
+}
+
+.btn-carreira {
+    background-color: #4f46e5;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Sistema e Separador */
+.separator {
+    width: 100%;
+    margin: 25px 0;
+    border: 0;
+    border-top: 1px solid #334155;
+    opacity: 0.3;
+}
+
+.system-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-system {
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+}
+
+.btn-save { background-color: #10b981; }
+.btn-load { background-color: #f59e0b; }
+
+/* --- Mobile Responsivo --- */
+@media (max-width: 500px) {
+    .btn-group {
+        grid-template-columns: 1fr; /* Coluna única no celular */
+    }
+}

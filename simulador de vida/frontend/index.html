@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Vida Financeira</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador de Vida Financeira 💸</h1>
+        
+        <div class="status-board">
+            <div class="stat-card">
+                <span class="stat-label">👴 Idade</span>
+                <span class="stat-value"><span id="idade">--</span> anos</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">💰 Dinheiro</span>
+                <span class="stat-value money">R$ <span id="dinheiro">--</span></span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">📈 Salário</span>
+                <span class="stat-value">R$ <span id="salario">--</span>/mês</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">📉 Despesas</span>
+                <span class="stat-value">R$ <span id="despesas">--</span>/mês</span>
+            </div>
+            <div class="stat-card full-width">
+                <span class="stat-label">😊 Felicidade</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 80%"></div> </div>
+                <span class="stat-value-inline"><span id="felicidade">--</span>%</span>
+            </div>
+        </div>
+
+        <div class="event-box" id="mensagem">
+            Conectando ao servidor...
+        </div>
+
+        <div class="actions">
+            <button class="btn-avancar" onclick="acao('avancar')">📅 Passar 1 Mês</button>
+
+            <div class="actions-panel">
+                <div class="card">
+                    <h3>🎓 Educação</h3>
+                    <div class="btn-group">
+                        <button class="btn-action" onclick="fazerAcao('faculdade_ti')">TI (R$ 2k)</button>
+                        <button class="btn-action" onclick="fazerAcao('faculdade_adm')">ADM (R$ 5k)</button>
+                        <button class="btn-action" onclick="fazerAcao('faculdade_med')">Medicina (R$ 15k)</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🚗 Concessionária</h3>
+                    <div class="btn-group">
+                        <button class="btn-action btn-buy" onclick="fazerAcao('comprar_carro&tipo=1')">Popular (15k)</button>
+                        <button class="btn-action btn-buy" onclick="fazerAcao('comprar_carro&tipo=2')">SUV (40k)</button>
+                        <button class="btn-action btn-buy" onclick="fazerAcao('comprar_carro&tipo=3')">Esportivo (120k)</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🏠 Imobiliária</h3>
+                    <div id="opcoes-casa" class="btn-group">
+                        <button class="btn-action btn-buy" onclick="fazerAcao('imovel&acao=1')">Comprar AP (50k)</button>
+                    </div>
+                    <div id="gestao-casa" class="btn-group" style="display:none;">
+                        <button class="btn-action" onclick="fazerAcao('imovel&acao=2')">Reformar (10k)</button>
+                        <button class="btn-action" onclick="fazerAcao('imovel&acao=3')">Alugar / Morar</button>
+                    </div>
+                </div>
+
+                <button class="btn-carreira" onclick="acao('emprego')">💼 Procurar Emprego Melhor</button>
+            </div>
+            
+            <hr class="separator">
+            
+            <div class="system-controls">
+                <button class="btn-system btn-save" onclick="acao('salvar')">💾 Guardar Jogo</button>
+                <button class="btn-system btn-load" onclick="acao('carregar')">📂 Carregar Jogo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
